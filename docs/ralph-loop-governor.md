@@ -1,5 +1,7 @@
 # Ralph Loop Governor
 
+[Documentation index](README.md)
+
 This document defines a repeatable workflow for using Claude Ralph Loop as a long-running implementation engine while Codex acts as architect, reviewer, correction writer, and final gatekeeper.
 
 Use Ralph/Claude for long-running implementation throughput. Use Codex as the architect, governor, reviewer, correction writer, and final gatekeeper. The governor's core job is to review code with subagents and steer Ralph through blocking corrections. If Codex is only watching commits land, the workflow is not being followed.
