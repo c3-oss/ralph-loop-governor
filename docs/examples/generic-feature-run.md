@@ -1,5 +1,7 @@
 # Generic Feature Run Example
 
+[Documentation index](../README.md)
+
 This example shows how to adapt the workflow for a feature named `team-audit-log`.
 
 ## Request
