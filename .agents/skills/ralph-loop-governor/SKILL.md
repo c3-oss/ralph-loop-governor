@@ -1,6 +1,6 @@
 ---
 name: ralph-loop-governor
-description: Use when preparing, launching, monitoring, steering, or post-reviewing a Claude Ralph Loop implementation run. Applies when the user wants Codex to generate executor prompts, lane plans, correction queues, evidence templates, reviewer subagent work, gates, or a repeatable mixed Codex/Claude workflow.
+description: Plan, steer or review a Claude Ralph Loop implementation run with Codex. Prepare executor prompts and lanes, track corrections and evidence, and verify final gates.
 ---
 
 # Ralph Loop Governor

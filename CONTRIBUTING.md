@@ -4,7 +4,8 @@ Keep this repository generic and reusable.
 
 ## Adding Or Changing Skills
 
-- Put reusable skills under `.codex/skills/<skill-name>/SKILL.md`.
+- Put reusable skills under `.agents/skills/<skill-name>/SKILL.md`.
+- Preserve the `.claude/skills` symlink to `../.agents/skills`.
 - Keep `SKILL.md` concise and move templates into `assets/`.
 - Use small-letter hyphenated skill names.
 - Add `agents/openai.yaml` for UI metadata when useful.
@@ -12,8 +13,8 @@ Keep this repository generic and reusable.
 
 ## Adding Or Changing Agents
 
-- Add Codex agents under `.codex/agents/`.
-- Mirror Claude Code agents under `.claude/agents/` when the role is useful in Claude Code.
+- Write shared instructions in `.agents/agents/<name>.md` with YAML `name` and `description` fields.
+- Keep the same name and description in `.codex/agents/<name>.toml` and `.claude/agents/<name>.md`. Each native definition points to the shared file from the repository root.
 - Keep reviewers read-only unless the agent is explicitly an implementation or refactor integrator.
 - Avoid product-specific names, paths, commands, and domain assumptions.
 
