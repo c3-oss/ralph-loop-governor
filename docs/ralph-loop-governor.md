@@ -100,7 +100,7 @@ If the feature is already described by a durable architecture reference, keep th
 The templates live in:
 
 ```text
-.codex/skills/ralph-loop-governor/assets/
+.agents/skills/ralph-loop-governor/assets/
 ```
 
 ## Reviewer Lanes

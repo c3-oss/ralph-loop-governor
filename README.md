@@ -17,16 +17,20 @@ The workflow is intentionally tool-light:
 ## What is included
 
 ```text
-.codex/
-  agents/                         # Codex reviewer subagents
+.agents/
+  agents/                         # Shared specialist roles
   prompts/                        # Reusable kickoff/restart/review prompts
   skills/
     ralph-loop-governor/          # Main workflow skill and templates
     repo-commit-and-push/         # Generic commit/push policy
     parallel-delegation/          # Subagent decomposition policy
     sync-claude-md/               # Keep Claude-facing guidance aligned
+.codex/
+  agents/                         # Codex role definitions
+  config.toml                     # Agent enablement and concurrency
 .claude/
-  agents/                         # Claude Code mirrors of the reviewer agents
+  agents/                         # Claude Code role definitions
+  skills -> ../.agents/skills
 docs/
   ralph-loop-governor.md          # Full operating model
   examples/generic-feature-run.md # Sanitized example run
@@ -35,7 +39,7 @@ docs/
 
 ## Install in another repository
 
-Copy the `.codex/`, `.claude/`, `AGENTS.md`, and `CLAUDE.md` files into a target repository, then adjust the target repo guidance and gate commands.
+Copy `.agents/`, `.codex/` and `.claude/` into the target repository, preserving the relative `.claude/skills` symlink to `../.agents/skills`. Merge `AGENTS.md`, `CLAUDE.md` and `.codex/config.toml` with any existing guidance and settings. Adjust the gate commands for the target repository.
 
 Keep the package generic when adapting it: put local product rules in local domain skills or specialist agents, then link those from generated Ralph prompts.
 
@@ -48,14 +52,18 @@ Keep the package generic when adapting it: put local product rules in local doma
 Minimum copy:
 
 ```text
-.codex/skills/ralph-loop-governor/
+.agents/skills/ralph-loop-governor/
+.agents/agents/ralph-loop-*.md
+.codex/config.toml
 .codex/agents/ralph-loop-*.toml
 .claude/agents/ralph-loop-*.md
+.claude/skills -> ../.agents/skills
 ```
 
 Recommended copy:
 
 ```text
+.agents/
 .codex/
 .claude/
 AGENTS.md
@@ -110,7 +118,7 @@ When corrections are needed:
 - Keep reviewer agents read-only by default.
 - Make reviewer findings feed steering: write blocking findings to `correction-queue.md`, update status and gates, then restart or steer Ralph.
 - Classify fallback gates and audit findings before declaring Done.
-- Keep `.codex/skills/` as the canonical skill home. `.claude/agents/` mirrors specialists for Claude Code.
+- Edit shared roles in `.agents/agents/` and skills in `.agents/skills/`. Codex discovers skills directly. Claude Code follows the `.claude/skills` symlink.
 - Do not treat an executor's Done signal as sufficient. The governor must verify evidence and gates.
 - Reject Done without documented final stabilization wait evidence: five consecutive clean cycles, at least 15 minutes total, with reset conditions respected.
 
