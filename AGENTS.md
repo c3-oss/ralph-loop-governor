@@ -21,6 +21,13 @@ This repository packages reusable AI workflow guidance. Keep the content generic
 - When changing `.agents/`, `.codex/agents/`, `.claude/agents/`, or this file, update `CLAUDE.md` if Claude-facing guidance changes.
 - Edit skills in `.agents/skills/` and preserve the symlink.
 
+## Issues, pull requests and the board
+
+Use the [`project-board`](.agents/skills/project-board/SKILL.md) skill when work
+is asked for, found, started, blocked, handed over or finished. It has the
+format of issues and pull requests, the labels and the cards on the board named
+in `.github/board`. Merge only when the owner says so explicitly.
+
 ## Commit Guidelines
 
 Use Conventional Commits with imperative summaries and explanatory bodies. Split unrelated work by responsibility. Push only when explicitly authorized.
